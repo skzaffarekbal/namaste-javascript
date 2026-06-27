@@ -1,0 +1,14 @@
+/* 
+* EP-03 Hoisting in js
+*/
+
+getName(); // Zaffar
+console.log(a); // undefined
+console.log(getName); // Whole Function
+
+var a = 11;
+function getName() {
+    console.log("Zaffar");
+}
+
+console.log(a); // 11

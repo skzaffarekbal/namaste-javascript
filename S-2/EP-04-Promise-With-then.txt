@@ -1,0 +1,14 @@
+const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve('Promise resolved after 5 seconds');
+  }, 5000);
+});
+
+// Promise with then()
+function getData() {
+  promise.then((data) => {
+    console.log(data);
+  });
+  console.log('Promise with then()');
+}
+getData();

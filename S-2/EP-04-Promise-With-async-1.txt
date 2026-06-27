@@ -1,0 +1,33 @@
+// Promise with async/await
+const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve('Promise resolved after 5 seconds');
+  }, 5000);
+});
+
+// Single Promise Behavior
+async function promiseHandler() {
+  console.log('Promise Handler Start');
+  const val1 = await promise;
+  // This all wait until promise resolved.
+  console.log('Promise Handler Mid');
+  console.log(val1);
+  console.log('Promise Handler End');
+}
+
+// Multi Promise Behavior
+async function promiseHandler() {
+  console.log('Promise Handler Start');
+  const val1 = await promise;
+  // This all wait until promise resolved. catch is both promise resolve at a time.
+  console.log('Promise Handler 1 Mid');
+  console.log(val1);
+  console.log('Promise Handler 1 End');
+
+  const val2 = await promise;
+  console.log('Promise Handler 2 Mid');
+  console.log(val2);
+  console.log('Promise Handler 2 End');
+}
+
+promiseHandler();

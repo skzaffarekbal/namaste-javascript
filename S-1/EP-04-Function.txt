@@ -1,0 +1,19 @@
+/*
+ * EP-04 Function in js
+ */
+
+var apple = 1;
+a();
+b();
+
+console.log(apple); // 1
+
+function a() {
+  var apple = 10;
+  console.log(apple, this.apple); // 10, 1
+}
+
+function b() {
+  var apple = 100;
+  console.log(apple, this.apple); // 100, 1
+}

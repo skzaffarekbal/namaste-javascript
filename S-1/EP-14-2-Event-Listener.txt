@@ -1,0 +1,14 @@
+/*
+ * EP-14-2 Event Listener
+ */
+
+function counter() {
+  let button = document.getElementById('click-me');
+  let count = 0;
+  if (button)
+    button.addEventListener('click', () => {
+      console.log('Count : ', ++count);
+    });
+}
+
+counter();

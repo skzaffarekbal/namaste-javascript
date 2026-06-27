@@ -1,0 +1,16 @@
+/*
+ * EP-07 Scope Chain & Lexical Environment
+ */
+
+var apple = 1;
+
+function a() {
+  var apple = 10;
+  console.log(apple, this.apple); // 10, 1
+  b();
+  function b() {
+    var apple = 100;
+    console.log(apple, this.apple); // 100, 1
+  }
+}
+a();

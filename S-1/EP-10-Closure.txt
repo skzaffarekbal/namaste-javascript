@@ -1,0 +1,16 @@
+/*
+ * EP-10 Closure
+ */
+
+function z() {
+  var b = 900;
+  function y() {
+    var a = 7;
+    function x() {
+      console.log(a, b);
+    }
+    x();
+  }
+  y();
+}
+z();

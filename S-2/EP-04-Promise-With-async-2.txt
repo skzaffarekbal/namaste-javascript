@@ -1,0 +1,28 @@
+// Promise with async/await
+const promise5Sec = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve('Promise resolved after 5 seconds');
+  }, 5000);
+});
+
+const promise10Sec = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve('Promise resolved after 10 seconds');
+  }, 10000);
+});
+
+async function promiseHandler() {
+  console.log('Promise Handler Start');
+  const val1 = await promise10Sec;
+  // This all wait until promise resolved. catch is both promise resolve at a time.
+  console.log('Promise Handler 10 sec Mid');
+  console.log(val1);
+  console.log('Promise Handler 10 sec End');
+
+  const val2 = await promise5Sec;
+  console.log('Promise Handler 5 Sec Mid');
+  console.log(val2);
+  console.log('Promise Handler 5 Sec End');
+}
+
+promiseHandler();

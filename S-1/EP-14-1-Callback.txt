@@ -1,0 +1,16 @@
+/*
+ * EP-14-1 Callback
+ */
+
+setTimeout(() => {
+  console.log('Timer Callback after 5 sec');
+}, 5000);
+
+function x(y) {
+  console.log('function x');
+  y();
+}
+
+x(function y() {
+  console.log('Callback function y');
+});
